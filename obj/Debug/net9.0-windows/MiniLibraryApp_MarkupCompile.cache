@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET9_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WİNDOWS7_0_OR_GREATER
 C:\Users\malis\csharp_projects\minilibrary\MiniLibraryApp\App.xaml
-5195648978
+12204969995
 
-82117363410
+351614947533
 200-1531957912
-MainWindow.xaml;Views\AdminDashboard.xaml;Views\LoginPage.xaml;Views\RegisterPage.xaml;Views\UserDashboard.xaml;
+MainWindow.xaml;Views\AdminBookManagementPage.xaml;Views\AdminDashboard.xaml;Views\AdminHistoryPage.xaml;Views\AdminHomeUserControl.xaml;Views\AdminMemberManagementPage.xaml;Views\BorrowReturnPage.xaml;Views\LoginPage.xaml;Views\MyBooksPage.xaml;Views\ProfilePage.xaml;Views\RegisterPage.xaml;Views\UserDashboard.xaml;
 
 False
 

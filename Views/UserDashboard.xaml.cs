@@ -9,31 +9,38 @@ namespace MiniLibraryApp.Views;
 /// </summary>
 public partial class UserDashboard : Page
 {
-    public UserDashboard()
+    private int _userId;
+
+    public UserDashboard(int userId)
     {
         InitializeComponent();
+        _userId = userId;
         LogoutButton.Click += LogoutButton_Click;
         MyBooksButton.Click += MyBooksButton_Click;
         BorrowReturnButton.Click += BorrowReturnButton_Click;
         ProfileButton.Click += ProfileButton_Click;
+        
+        LoadHomePage();
+    }
+
+    private void LoadHomePage()
+    {
+        ContentFrame.Navigate(new MyBooksPage(_userId));
     }
 
     private void MyBooksButton_Click(object sender, RoutedEventArgs e)
     {
-        MessageBox.Show("Kitaplarım sayfası yakında eklenecek.", "Bilgi", 
-            MessageBoxButton.OK, MessageBoxImage.Information);
+        ContentFrame.Navigate(new MyBooksPage(_userId));
     }
 
     private void BorrowReturnButton_Click(object sender, RoutedEventArgs e)
     {
-        MessageBox.Show("Kitap al/İade et sayfası yakında eklenecek.", "Bilgi", 
-            MessageBoxButton.OK, MessageBoxImage.Information);
+        ContentFrame.Navigate(new BorrowReturnPage(_userId));
     }
 
     private void ProfileButton_Click(object sender, RoutedEventArgs e)
     {
-        MessageBox.Show("Profil sayfası yakında eklenecek.", "Bilgi", 
-            MessageBoxButton.OK, MessageBoxImage.Information);
+        ContentFrame.Navigate(new ProfilePage(_userId));
     }
 
     private void LogoutButton_Click(object sender, RoutedEventArgs e)

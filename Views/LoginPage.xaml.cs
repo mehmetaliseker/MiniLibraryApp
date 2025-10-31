@@ -1,6 +1,10 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Navigation;
+using MiniLibraryApp.Repositories;
+using MiniLibraryApp.Repositories.Interfaces;
+using MiniLibraryApp.Services;
+using MiniLibraryApp.Services.Interfaces;
 
 namespace MiniLibraryApp.Views;
 
@@ -18,7 +22,6 @@ public partial class LoginPage : Page
 
     private void LoginButton_Click(object sender, RoutedEventArgs e)
     {
-        // Basit kontrol - admin/admin için AdminDashboard, diğerleri için UserDashboard
         string username = UsernameTextBox.Text;
         string password = PasswordBox.Password;
 
@@ -28,14 +31,26 @@ public partial class LoginPage : Page
             return;
         }
 
+        IBookRepository bookRepository = new BookRepository();
+        IBorrowRecordRepository borrowRecordRepository = new BorrowRecordRepository(bookRepository);
+        IUserRepository userRepository = new UserRepository();
+        IUserService userService = new UserService(userRepository, borrowRecordRepository);
+
+        Models.User? user = userService.ValidateUser(username, password);
+        if (user == null)
+        {
+            MessageBox.Show("Kullanıcı adı veya şifre hatalı.", "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
+        }
+
         Page targetPage;
-        if (username.ToLower() == "admin" && password == "admin")
+        if (user.Role == "Admin")
         {
             targetPage = new AdminDashboard();
         }
         else
         {
-            targetPage = new UserDashboard();
+            targetPage = new UserDashboard(user.Id);
         }
 
         NavigationService?.Navigate(targetPage);

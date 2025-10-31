@@ -16,24 +16,28 @@ public partial class AdminDashboard : Page
         BookManagementButton.Click += BookManagementButton_Click;
         MemberManagementButton.Click += MemberManagementButton_Click;
         BorrowHistoryButton.Click += BorrowHistoryButton_Click;
+        
+        LoadHomePage();
+    }
+
+    private void LoadHomePage()
+    {
+        ContentFrame.Navigate(new AdminHomeUserControl());
     }
 
     private void BookManagementButton_Click(object sender, RoutedEventArgs e)
     {
-        MessageBox.Show("Kitap yönetimi sayfası yakında eklenecek.", "Bilgi", 
-            MessageBoxButton.OK, MessageBoxImage.Information);
+        ContentFrame.Navigate(new AdminBookManagementPage());
     }
 
     private void MemberManagementButton_Click(object sender, RoutedEventArgs e)
     {
-        MessageBox.Show("Üye yönetimi sayfası yakında eklenecek.", "Bilgi", 
-            MessageBoxButton.OK, MessageBoxImage.Information);
+        ContentFrame.Navigate(new AdminMemberManagementPage());
     }
 
     private void BorrowHistoryButton_Click(object sender, RoutedEventArgs e)
     {
-        MessageBox.Show("Ödünç geçmişi sayfası yakında eklenecek.", "Bilgi", 
-            MessageBoxButton.OK, MessageBoxImage.Information);
+        ContentFrame.Navigate(new AdminHistoryPage());
     }
 
     private void LogoutButton_Click(object sender, RoutedEventArgs e)
